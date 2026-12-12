@@ -76,16 +76,17 @@ public class MainActivity extends AppCompatActivity {
         text.setText(String.valueOf(curr));
     }
 
-    private void setOperator(char operator) {
-
+    void setOperator(char op) {
         if (ope != ' ') {
             calculate();
         } else {
             ans = curr;
         }
 
-        ope = operator;
+        ope = op;
         curr = 0;
+
+        text.setText(String.valueOf(op));
     }
 
     private void calculate() {
