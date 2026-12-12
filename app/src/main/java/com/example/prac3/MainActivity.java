@@ -1,101 +1,127 @@
 package com.example.prac3;
 
 import android.os.Bundle;
-import android.widget.EditText;
 import android.widget.Button;
+import android.widget.EditText;
+
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
 
     EditText text;
-    Button one,two,three,four,five,six,seven,eight,nine,zero,add,sub,multiply,divide,equal,clear;
-    Integer no1,no2;
+
+    Button btnadd, btnsub, btnmul, btndiv, btnequal, btnclear;
+    Button btn0, btn1, btn2, btn3, btn4;
+    Button btn5, btn6, btn7, btn8, btn9;
+
+    int ans = 0, curr = 0;
+    char ope = ' ';
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
+        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
 
-         text=findViewById(R.id.text);
-         one=findViewById(R.id.one);
-         two=findViewById(R.id.two);
-         three=findViewById(R.id.three);
-         four=findViewById(R.id.four);
-         five=findViewById(R.id.five);
-         six=findViewById(R.id.six);
-         seven=findViewById(R.id.seven);
-         eight=findViewById(R.id.eight);
-         nine=findViewById(R.id.nine);
-         zero=findViewById(R.id.zero);
-         add=findViewById(R.id.add);
-         sub=findViewById(R.id.sub);
-         multiply=findViewById(R.id.multiply);
-         divide=findViewById(R.id.divide);
-         equal=findViewById(R.id.equal);
-         clear=findViewById(R.id.clear);
+        text = findViewById(R.id.textbox1);
 
+        btnclear = findViewById(R.id.buttonClear);
+        btnequal = findViewById(R.id.buttonEqual);
 
+        btnadd = findViewById(R.id.buttonAddition);
+        btnsub = findViewById(R.id.buttonSubtraction);
+        btnmul = findViewById(R.id.buttonMultiply);
+        btndiv = findViewById(R.id.buttonDivide);
 
-        one.setOnClickListener(v->{
-            text.setText("1");
-        });
-        two.setOnClickListener(v->{
-            text.setText("2");
-        });
-        three.setOnClickListener(v->{
-            text.setText("3");
-        });
-        four.setOnClickListener(v->{
-            text.setText("4");
-        });
-        five.setOnClickListener(v->{
-            text.setText("5");
-        });
-        six.setOnClickListener(v->{
-            text.setText("6");
-        });
-        seven.setOnClickListener(v->{
-            text.setText("7");
-        });
-        eight.setOnClickListener(v->{
-            text.setText("8");
-        });
-        nine.setOnClickListener(v->{
-            text.setText("9");
-        });
-        zero.setOnClickListener(v->{
-            text.setText("0");
-        });
+        btn0 = findViewById(R.id.button0);
+        btn1 = findViewById(R.id.button1);
+        btn2 = findViewById(R.id.button2);
+        btn3 = findViewById(R.id.button3);
+        btn4 = findViewById(R.id.button4);
+        btn5 = findViewById(R.id.button5);
+        btn6 = findViewById(R.id.button6);
+        btn7 = findViewById(R.id.button7);
+        btn8 = findViewById(R.id.button8);
+        btn9 = findViewById(R.id.button9);
 
+        btn0.setOnClickListener(v -> addNumber(0));
+        btn1.setOnClickListener(v -> addNumber(1));
+        btn2.setOnClickListener(v -> addNumber(2));
+        btn3.setOnClickListener(v -> addNumber(3));
+        btn4.setOnClickListener(v -> addNumber(4));
+        btn5.setOnClickListener(v -> addNumber(5));
+        btn6.setOnClickListener(v -> addNumber(6));
+        btn7.setOnClickListener(v -> addNumber(7));
+        btn8.setOnClickListener(v -> addNumber(8));
+        btn9.setOnClickListener(v -> addNumber(9));
 
-        clear.setOnClickListener(v->{
+        btnadd.setOnClickListener(v -> setOperator('+'));
+        btnsub.setOnClickListener(v -> setOperator('-'));
+        btnmul.setOnClickListener(v -> setOperator('*'));
+        btndiv.setOnClickListener(v -> setOperator('/'));
+
+        btnequal.setOnClickListener(v -> calculate());
+
+        btnclear.setOnClickListener(v -> {
             text.setText("");
+            ans = 0;
+            curr = 0;
+            ope = ' ';
         });
+    }
 
-        add.setOnClickListener(v->{
-            no1=Integer.parseInt(text.getText().toString());
-            text.setText("");
-        });
+    private void addNumber(int num) {
+        curr = curr * 10 + num;
+        text.setText(String.valueOf(curr));
+    }
 
-        sub.setOnClickListener(v->{
-            no1=Integer.parseInt(text.getText().toString());
-            text.setText("");
-        });
+    private void setOperator(char operator) {
 
-        multiply.setOnClickListener(v->{
-            no1=Integer.parseInt(text.getText().toString());
-            text.setText("");
-        });
+        if (ope != ' ') {
+            calculate();
+        } else {
+            ans = curr;
+        }
 
-        divide.setOnClickListener(v->{
-            no1=Integer.parseInt(text.getText().toString());
-            text.setText("");
-        });
+        ope = operator;
+        curr = 0;
+    }
 
+    private void calculate() {
+
+        switch (ope) {
+
+            case '+':
+                ans = ans + curr;
+                break;
+
+            case '-':
+                ans = ans - curr;
+                break;
+
+            case '*':
+                ans = ans * curr;
+                break;
+
+            case '/':
+                if (curr == 0) {
+                    text.setText("Cannot divide by 0");
+                    ans = 0;
+                    curr = 0;
+                    ope = ' ';
+                    return;
+                }
+                ans = ans / curr;
+                break;
+
+            default:
+                return;
+        }
+
+        text.setText(String.valueOf(ans));
+
+        curr = ans;
+        ope = ' ';
     }
 }
